@@ -8,10 +8,10 @@ const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 // const TIKTOK_PIXEL_ID = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
 
 export default function PixelScripts() {
-  // Optional: track page views on route changes (if using App Router)
-  // For App Router, you can use the usePathname and useEffect to fire events
-  // But the base pixel already tracks the initial page view.
-
+  if (!META_PIXEL_ID) {
+    console.warn("Meta Pixel ID is missing in environment variables.");
+    return null;
+  }
   return (
     <>
       {/* ---------- META PIXEL ---------- */}
